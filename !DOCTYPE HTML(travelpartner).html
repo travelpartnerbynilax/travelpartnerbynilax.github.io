@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f79">
+<title>TRAVEL PARTNER | Smart Travel Planner</title>
+
+<style>
+:root {
+  --teal:#087f79;
+  --dark:#075f5a;
+  --amber:#ffbd59;
+  --bg:#f4f8f6;
+  --text:#173331;
+  --muted:#667b78;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+header{
+  background:linear-gradient(120deg,var(--dark),#0d9185);
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{font-size:21px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--amber)}
+.apk{
+  background:var(--amber);
+  color:#333;
+  border:0;
+  border-radius:30px;
+  padding:11px 17px;
+  font-weight:bold;
+}
+.hero{
+  background:linear-gradient(130deg,#075f5a,#0d9185);
+  color:white;
+  padding:55px 7% 75px;
+}
+.hero small{color:var(--amber);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(35px,6vw,60px);margin:15px 0}
+.hero p{max-width:600px;color:#d9f1ed;line-height:1.7}
+.container{
+  max-width:950px;
+  margin:-35px auto 40px;
+  padding:0 15px;
+  position:relative;
+}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:25px;
+  box-shadow:0 12px 35px #174e4415;
+}
+h2{margin-top:0}
+.subtitle{color:var(--muted);font-size:14px}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #dce8e3;
+  border-radius:11px;
+  background:#fbfdfc;
+  color:var(--text);
+}
+.budget-box{
+  margin-top:22px;
+  background:#f2f9f6;
+  padding:17px;
+  border-radius:15px;
+  border:1px solid #dcebe5;
+}
+.budget-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.budget-top span{font-size:13px;font-weight:bold}
+#budgetDisplay{
+  font-size:25px;
+  color:var(--teal);
+  font-weight:bold;
+}
+#budgetSlider{
+  width:100%;
+  margin:20px 0 5px;
+  accent-color:var(--teal);
+  cursor:pointer;
+}
+.slider-labels{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+}
+#budgetTier{
+  font-size:13px;
+  color:var(--teal);
+  font-weight:bold;
+  margin-top:8px;
+}
+.primary{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:16px;
+  background:var(--teal);
+  color:white;
+  font-weight:bold;
+  margin-top:22px;
+  box-shadow:0 4px 0 #045c57;
+}
+.primary:active{transform:translateY(2px);box-shadow:none}
+.note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6;
+}
+#results{display:none;margin-top:25px}
+.result-head{
+  background:linear-gradient(120deg,#075f5a,#0d9185);
+  color:white;
+  padding:24px;
+  border-radius:20px 20px 0 0;
+}
+.result-head h2{margin:7px 0}
+.result-body{padding:22px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.stat{
+  background:#eef7f4;
+  border-radius:12px;
+  padding:13px;
+}
+.stat small{display:block;color:var(--muted)}
+.stat strong{display:block;margin-top:5px}
+.section{margin-top:25px}
+.section h3{font-size:17px}
+.route-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.route{
+  border:1px solid #e0ebe6;
+  border-radius:12px;
+  padding:13px;
+  font-size:13px;
+  line-height:1.6;
+}
+.route strong{display:block;color:var(--teal)}
+.tip{
+  background:#fff7e9;
+  padding:13px;
+  border-left:4px solid var(--amber);
+  border-radius:8px;
+  font-size:13px;
+  margin-top:12px;
+}
+.day{
+  border:1px solid #e0ebe6;
+  border-radius:13px;
+  margin:12px 0;
+  overflow:hidden;
+}
+.day-title{
+  background:#edf7f4;
+  padding:12px;
+  font-weight:bold;
+  color:var(--teal);
+}
+.activities{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+}
+.activity{
+  padding:13px;
+  border-right:1px solid #e0ebe6;
+  font-size:12px;
+  line-height:1.6;
+}
+.activity:last-child{border:0}
+.activity b{
+  display:block;
+  color:#b17827;
+  margin-bottom:5px;
+}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 5px;border-bottom:1px solid #e0ebe6;font-size:13px}
+td:last-child{text-align:right;font-weight:bold}
+.total td{color:var(--teal);font-weight:bold;font-size:16px}
+.food-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.food-box{
+  background:#f3f8f6;
+  border-radius:12px;
+  padding:15px;
+}
+.food-box p{font-size:13px;line-height:1.6;color:var(--muted)}
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.secondary{
+  flex:1;
+  padding:13px;
+  border:1px solid var(--teal);
+  color:var(--teal);
+  background:white;
+  border-radius:12px;
+  font-weight:bold;
+}
+.banner{
+  margin-top:25px;
+  background:#fff1d9;
+  border-radius:17px;
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.banner p{font-size:13px;color:#786444}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+footer a{color:var(--teal)}
+#toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#173d39;
+  color:white;
+  padding:13px 20px;
+  border-radius:30px;
+  display:none;
+  z-index:20;
+  width:max-content;
+  max-width:90%;
+  text-align:center;
+}
+@media(max-width:650px){
+  header{padding:12px}
+  .logo{font-size:16px}
+  .apk{font-size:11px;padding:10px}
+  .hero{padding:38px 20px 65px}
+  .container{padding:0 12px}
+  .card{padding:18px}
+  .grid{grid-template-columns:1fr}
+  .route-grid{grid-template-columns:1fr}
+  .activities{grid-template-columns:1fr}
+  .activity{border-right:0;border-bottom:1px solid #e0ebe6}
+  .food-grid{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:9px}
+  .stat strong{font-size:13px}
+  .banner{flex-direction:column;align-items:flex-start}
+  .banner .apk{width:100%}
+  .actions{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✈ TRAVEL <span>PARTNER</span></div>
+  <button class="apk" onclick="apkMessage()">↓ Download App</button>
+</header>
+
+<section class="hero">
+  <small>YOUR NEXT ADVENTURE STARTS HERE</small>
+  <h1>Plan less.<br>Explore more.</h1>
+  <p>
+    Your personal smart travel guide. Discover destinations,
+    plan your itinerary and manage your travel budget.
+    Everything in one place!
+  </p>
+</section>
+
+<main class="container">
+
+<section class="card">
+  <h2>🌍 Find Your Perfect Trip</h2>
+  <p class="subtitle">Tell us about your dream journey.</p>
+
+  <form id="tripForm">
+
+    <div class="grid">
+
+      <div>
+        <label for="start">STARTING CITY</label>
+        <input id="start" list="cities" value="Kolkata" required
+        placeholder="Enter your starting city">
+
+        <datalist id="cities">
+          <option value="Kolkata">
+          <option value="Delhi">
+          <option value="Mumbai">
+          <option value="Bengaluru">
+          <option value="Chennai">
+          <option value="Hyderabad">
+          <option value="Pune">
+          <option value="Jaipur">
+          <option value="Lucknow">
+          <option value="Ahmedabad">
+        </datalist>
+      </div>
+
+      <div>
+        <label for="destination">DESTINATION</label>
+        <select id="destination">
+          <option value="Darjeeling">Darjeeling - Hill Station</option>
+          <option value="Gangtok">Gangtok - Mountains</option>
+          <option value="Puri">Puri - Beach</option>
+          <option value="Digha">Digha - Beach</option>
+          <option value="Sundarbans">Sundarbans - Nature</option>
+          <option value="Jaipur">Jaipur - Heritage</option>
+          <option value="Agra">Agra - Heritage</option>
+          <option value="Varanasi">Varanasi - Spiritual</option>
+          <option value="Goa">Goa - Beaches</option>
+          <option value="Manali">Manali - Adventure</option>
+          <option value="Shimla">Shimla - Hill Station</option>
+          <option value="Rishikesh">Rishikesh - Adventure</option>
+          <option value="Mysuru">Mysuru - Culture</option>
+          <option value="Munnar">Munnar - Hill Station</option>
+          <option value="Udaipur">Udaipur - Lakes</option>
+          <option value="Delhi">Delhi - City Tour</option>
+          <option value="Mumbai">Mumbai - City Tour</option>
+          <option value="Bengaluru">Bengaluru - City Tour</option>
+          <option value="Singapore">Singapore - International</option>
+          <option value="Bangkok">Bangkok - International</option>
+          <option value="Kathmandu">Kathmandu - International</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="duration">TRIP DURATION</label>
+        <select id="duration">
+          <option value="1">1 Day</option>
+          <option value="2">2 Days</option>
+          <option value="3" selected>3 Days</option>
+          <option value="5">5 Days</option>
+          <option value="7">7 Days</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="travellers">TRAVELLERS</label>
+        <select id="travellers">
+          <option value="1">Solo</option>
+          <option value="2" selected>Couple</option>
+          <option value="4">Family (4 People)</option>
+          <option value="6">Group (6 People)</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="budget-box">
+      <div class="budget-top">
+        <span>💰 YOUR BUDGET PER PERSON</span>
+        <strong id="budgetDisplay">₹5,000</strong>
+      </div>
+
+      <input
+        type="range"
+        id="budgetSlider"
+        min="5000"
+        max="100000"
+        step="1000"
+        value="5000"
+      >
+
+      <div class="slider-labels">
+        <span>₹5,000</span>
+        <span>₹1,00,000</span>
+      </div>
+
+      <div id="budgetTier">🎒 Backpacker Budget</div>
+    </div>
+
+    <button type="submit" class="primary">
+      ✨ GENERATE MY TRAVEL PLAN →
+    </button>
+
+    <p class="note">
+      Travel costs are indicative estimates, not live booking prices.
+      Actual prices may change depending on season and availability.
+    </p>
+
+  </form>
+</section>
+
+<div id="results" class="card">
+
+  <div class="result-head">
+    <small>YOUR PERSONAL TRAVEL PLAN</small>
+    <h2 id="resultTitle">Your Trip</h2>
+    <p id="resultSubtitle"></p>
+  </div>
+
+  <div class="result-body">
+
+    <div class="stats">
+      <div class="stat">
+        <small>Duration</small>
+        <strong id="statDays"></strong>
+      </div>
+      <div class="stat">
+        <small>Travellers</small>
+        <strong id="statPeople"></strong>
+      </div>
+      <div class="stat">
+        <small>Budget</small>
+        <strong id="statBudget"></strong>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>🧭 Best Travel Routes</h3>
+      <div class="route-grid" id="routes"></div>
+      <div class="tip" id="localTips"></div>
+      <p class="note">Check current transport schedules, ticket prices and permits before booking.</p>
+    </div>
+
+    <div class="section">
+      <h3>🗓 Day-by-Day Itinerary</h3>
+      <div id="itinerary"></div>
+    </div>
+
+    <div class="section">
+      <h3>💰 Estimated Cost Breakdown</h3>
+      <table>
+        <tbody id="costTable"></tbody>
+      </table>
+      <div class="tip" id="costMessage"></div>
+    </div>
+
+    <div class="section">
+      <h3>🍲 Local Food & Packing Tips</h3>
+      <div class="food-grid">
+        <div class="food-box">
+          <b>🥘 Local Food</b>
+          <p id="food"></p>
+        </div>
+        <div class="food-box">
+          <b>🎒 Packing Tips</b>
+          <p id="packing"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" style="margin:0" onclick="sharePlan()">
+        ↗ COPY / SHARE PLAN
+      </button>
+      <button class="secondary" onclick="editPlan()">
+        EDIT TRIP
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<section class="banner">
+  <div>
+    <h3>📱 Travel with TRAVEL PARTNER</h3>
+    <p>Your Android application is coming soon!</p>
+  </div>
+  <button class="apk" onclick="apkMessage()">
+    ↓ Download Android App (.APK)
+  </button>
+</section>
+
+</main>
+
+<footer>
+  Made with ❤️ for travellers everywhere.
+  <br><br>
+  <a href="privacy.html">Privacy Policy</a>
+  <br><br>
+  TRAVEL PARTNER © <span id="year"></span>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+
+/* =====================================
+   TRAVEL PARTNER - DESTINATION DATABASE
+===================================== */
+
+const destinations = {
+
+Darjeeling:{
+travel:2100,stay:900,food:550,sight:450,
+train:"Train to New Jalpaiguri, then shared jeep to Darjeeling.",
+bus:"Bus to Siliguri followed by shared jeep.",
+flight:"Flight to Bagdogra, followed by taxi.",
+local:"Use shared jeeps and walk around Mall Road.",
+foodTip:"Momos, thukpa, aloo dum and Darjeeling tea.",
+packing:"Warm clothes, rain jacket, walking shoes.",
+days:[
+["Watch sunrise at Tiger Hill","Visit Batasia Loop and Ghoom","Explore Chowrasta Mall"],
+["Visit a tea garden","Explore the Himalayan Mountaineering Institute","Enjoy a local cafe"],
+["Take a toy train ride","Visit Peace Pagoda","Shop for tea and handicrafts"]
+]},
+
+Gangtok:{
+travel:2600,stay:1000,food:600,sight:650,
+train:"Train to NJP followed by shared taxi.",
+bus:"Bus to Siliguri followed by shared jeep.",
+flight:"Flight to Bagdogra or Pakyong when available.",
+local:"Use shared taxis. Some excursions require permits.",
+foodTip:"Thukpa, momos and local Sikkimese food.",
+packing:"Warm clothes, comfortable shoes and ID.",
+days:[
+["Explore MG Marg","Visit local monasteries","Enjoy an evening walk"],
+["Visit Tsomgo Lake with required permit","Explore local markets","Enjoy local food"],
+["Visit Banjhakri Falls","Explore viewpoints","Shop for souvenirs"]
+]},
+
+Puri:{
+travel:1500,stay:800,food:500,sight:450,
+train:"Direct trains connect Puri with major cities.",
+bus:"Buses from Kolkata and Bhubaneswar.",
+flight:"Flight to Bhubaneswar followed by road or rail.",
+local:"Use auto-rickshaws and local transport.",
+foodTip:"Khaja, dalma, chhena poda and seafood.",
+packing:"Cotton clothes, sunscreen and sandals.",
+days:[
+["Visit Jagannath Temple following entry rules","Explore Puri beach","Watch sunset"],
+["Visit Konark Sun Temple","Explore Chandrabhaga beach","Try local sweets"],
+["Enjoy a morning beach walk","Explore local markets","Return journey"]
+]},
+
+Digha:{
+travel:900,stay:650,food:450,sight:350,
+train:"Train to Digha Flag Station.",
+bus:"Buses from Kolkata and Esplanade.",
+flight:"No practical direct flight. Use train or bus.",
+local:"Use e-rickshaws and local transport.",
+foodTip:"Fish fry, seafood, coconut water and Bengali food.",
+packing:"Light clothes, sunscreen and sandals.",
+days:[
+["Visit New Digha beach","Explore local attractions","Enjoy sunset"],
+["Visit Marine Aquarium if open","Explore Udaipur beach","Try local seafood"],
+["Morning beach walk","Shopping","Return journey"]
+]},
+
+Sundarbans:{
+travel:1800,stay:1200,food:650,sight:1000,
+train:"Train to Canning followed by road transfer.",
+bus:"Travel towards Canning or Godkhali.",
+flight:"Fly to Kolkata followed by road and boat transfers.",
+local:"Use authorised boats and licensed guides.",
+foodTip:"Bengali fish meals, rice and local vegetables.",
+packing:"Mosquito repellent, sun protection and binoculars.",
+days:[
+["Reach Godkhali and board authorised boat","Explore mangrove waterways","Stay at registered accommodation"],
+["Take guided nature excursion","Visit village areas","Enjoy local food"],
+["Morning boat ride","Return to gateway","Begin return journey"]
+]},
+
+Jaipur:{
+travel:2600,stay:1000,food:650,sight:850,
+train:"Train to Jaipur Junction.",
+bus:"Government and private buses.",
+flight:"Flight to Jaipur International Airport.",
+local:"Use Metro, buses and auto-rickshaws.",
+foodTip:"Dal baati churma, kachori and ghewar.",
+packing:"Comfortable shoes, sunscreen and cotton clothes.",
+days:[
+["Visit Amber Fort","See Jal Mahal","Explore Hawa Mahal"],
+["Visit City Palace","Explore Jantar Mantar","Shop at local bazaars"],
+["Visit Albert Hall Museum","Explore local markets","Enjoy Rajasthani dinner"]
+]},
+
+Agra:{
+travel:2300,stay:900,food:600,sight:900,
+train:"Train to Agra Cantt.",
+bus:"Buses from Delhi and nearby cities.",
+flight:"Fly to Delhi and continue by road or train.",
+local:"Use e-rickshaws and prepaid taxis.",
+foodTip:"Petha, bedai-kachori and Mughlai food.",
+packing:"Walking shoes, sunscreen and ID.",
+days:[
+["Visit Taj Mahal early","Explore Agra Fort","Sunset at Mehtab Bagh"],
+["Visit Itimad-ud-Daulah","Explore local crafts","Try Agra sweets"],
+["Explore heritage sites","Enjoy local breakfast","Return journey"]
+]},
+
+Varanasi:{
+travel:2600,stay:850,food:550,sight:600,
+train:"Train to Varanasi or Banaras station.",
+bus:"Buses from nearby cities.",
+flight:"Flight to Lal Bahadur Shastri Airport.",
+local:"Walk through old lanes and use e-rickshaws.",
+foodTip:"Kachori, tamatar chaat, lassi and sweets.",
+packing:"Comfortable shoes, water and modest clothing.",
+days:[
+["Explore the ghats","Visit Kashi Vishwanath area","Attend Ganga Aarti"],
+["Take a safe licensed boat ride","Visit Sarnath","Explore local markets"],
+["Morning river walk","Explore heritage lanes","Return journey"]
+]},
+
+Goa:{
+travel:4200,stay:1400,food:850,sight:900,
+train:"Train to Madgaon or Thivim.",
+bus:"Overnight buses from major cities.",
+flight:"Flight to Goa airport.",
+local:"Use local buses, taxis or licensed scooter rentals.",
+foodTip:"Goan fish curry, bebinca and local thalis.",
+packing:"Beachwear, sunscreen, sandals and sunglasses.",
+days:[
+["Explore North Goa beaches","Visit Fort Aguada","Enjoy sunset"],
+["Visit Old Goa churches","Explore Panaji","Enjoy Goan cuisine"],
+["Visit a quiet beach","Explore local market","Return journey"]
+]},
+
+Manali:{
+travel:4800,stay:1500,food:850,sight:1000,
+train:"Train to Chandigarh followed by road transfer.",
+bus:"Overnight buses from Delhi.",
+flight:"Flight to Bhuntar when available.",
+local:"Use local taxis and licensed activity operators.",
+foodTip:"Siddu, thukpa and Himachali food.",
+packing:"Warm layers, sturdy shoes and rain protection.",
+days:[
+["Visit Hadimba Temple","Explore Old Manali","Enjoy cafes"],
+["Visit Solang Valley","Choose safe adventure activities","Enjoy mountain views"],
+["Visit Vashisht","Explore Mall Road","Return journey"]
+]},
+
+Shimla:{
+travel:3900,stay:1300,food:750,sight:750,
+train:"Train to Kalka followed by toy train.",
+bus:"Buses from Delhi and Chandigarh.",
+flight:"Fly to Chandigarh followed by road journey.",
+local:"Walk around Mall Road and use local taxis.",
+foodTip:"Siddu, Himachali thali and bakery food.",
+packing:"Warm clothes, rain jacket and shoes.",
+days:[
+["Explore Ridge and Mall Road","Visit Christ Church","Enjoy viewpoints"],
+["Visit Jakhoo Temple","Explore Viceregal Lodge grounds if open","Enjoy cafes"],
+["Take toy train if booked","Shop locally","Return journey"]
+]},
+
+Rishikesh:{
+travel:3300,stay:950,food:650,sight:900,
+train:"Train to Haridwar followed by taxi.",
+bus:"Buses from Delhi and nearby cities.",
+flight:"Fly to Dehradun followed by taxi.",
+local:"Walk across bridges and use local autos.",
+foodTip:"Aloo puri, vegetarian thalis and chai.",
+packing:"Quick-dry clothes and comfortable shoes.",
+days:[
+["Explore Ram Jhula","Visit riverside cafes","Attend Ganga Aarti"],
+["Choose certified rafting if suitable","Visit waterfall area","Relax"],
+["Visit Beatles Ashram if open","Explore markets","Return journey"]
+]},
+
+Mysuru:{
+travel:2300,stay:950,food:650,sight:700,
+train:"Train to Mysuru Junction.",
+bus:"Buses from Bengaluru.",
+flight:"Fly to Bengaluru followed by train or bus.",
+local:"Use city buses, autos and app cabs.",
+foodTip:"Mysore dosa, Mysore pak and South Indian meals.",
+packing:"Comfortable shoes and sunscreen.",
+days:[
+["Visit Mysore Palace","Explore Devaraja Market","Try local food"],
+["Visit Chamundi Hill","Explore St. Philomena's Church","Enjoy dinner"],
+["Visit Brindavan Gardens if possible","Shop locally","Return journey"]
+]},
+
+Munnar:{
+travel:4200,stay:1400,food:800,sight:850,
+train:"Train to Aluva or Ernakulam followed by road journey.",
+bus:"Buses from Kochi and nearby towns.",
+flight:"Fly to Kochi followed by taxi.",
+local:"Use local buses or pre-arranged taxis.",
+foodTip:"Appam, puttu, Kerala meals and tea.",
+packing:"Walking shoes, light jacket and rainwear.",
+days:[
+["Explore tea gardens","Visit Tea Museum","Enjoy viewpoints"],
+["Visit Eravikulam National Park if open","Explore Mattupetty","Try local tea"],
+["Enjoy nature walk","Shop for tea and spices","Return journey"]
+]},
+
+Udaipur:{
+travel:3300,stay:1200,food:750,sight:950,
+train:"Train to Udaipur City.",
+bus:"Buses from Jaipur and Ahmedabad.",
+flight:"Flight to Maharana Pratap Airport.",
+local:"Use autos and app cabs.",
+foodTip:"Dal baati churma and gatte ki sabzi.",
+packing:"Walking shoes and sun protection.",
+days:[
+["Visit City Palace","Explore Jagdish Temple","Enjoy Lake Pichola"],
+["Visit Saheliyon-ki-Bari","Explore Fateh Sagar","Enjoy local dinner"],
+["Visit Sajjangarh if open","Explore Hathi Pol market","Return journey"]
+]},
+
+Delhi:{
+travel:2200,stay:1100,food:700,sight:800,
+train:"Trains to major Delhi railway stations.",
+bus:"Interstate buses to ISBT terminals.",
+flight:"Flight to IGI Airport.",
+local:"Use Delhi Metro for convenient transport.",
+foodTip:"Chole bhature, parathas and kebabs.",
+packing:"Walking shoes, water and sun protection.",
+days:[
+["Visit Qutub Minar","Explore Humayun's Tomb","Visit India Gate area"],
+["Visit Red Fort area","Explore Chandni Chowk","Try Delhi food"],
+["Visit Lodhi Garden","Explore museums","Return journey"]
+]},
+
+Mumbai:{
+travel:2500,stay:1400,food:800,sight:850,
+train:"Train to Mumbai's major railway terminals.",
+bus:"Long-distance buses from major cities.",
+flight:"Flight to Mumbai Airport.",
+local:"Use Metro and suburban trains.",
+foodTip:"Vada pav, pav bhaji and bhel puri.",
+packing:"Comfortable shoes and umbrella.",
+days:[
+["Visit Gateway of India","Explore Colaba","Enjoy Marine Drive"],
+["Visit Elephanta Caves if ferry operates","Explore Kala Ghoda","Try local food"],
+["Explore Bandra","Visit local markets","Return journey"]
+]},
+
+Bengaluru:{
+travel:2200,stay:1200,food:750,sight:700,
+train:"Train to KSR Bengaluru or Yesvantpur.",
+bus:"Interstate buses to Bengaluru.",
+flight:"Flight to Kempegowda Airport.",
+local:"Use Namma Metro and BMTC buses.",
+foodTip:"Masala dosa, idli and filter coffee.",
+packing:"Walking shoes and light rainwear.",
+days:[
+["Visit Lalbagh","Explore Vidhana Soudha area","Try local breakfast"],
+["Visit Bengaluru Palace if open","Explore Cubbon Park","Enjoy cafes"],
+["Explore local markets","Try Karnataka food","Return journey"]
+]},
+
+Singapore:{
+travel:18000,stay:6500,food:3500,sight:4500,
+train:"No direct train from India. Fly.",
+bus:"No practical direct bus from India.",
+flight:"International flight to Changi Airport.",
+local:"Use MRT and public buses.",
+foodTip:"Chicken rice, laksa and kaya toast.",
+packing:"Passport, entry documents and plug adapter.",
+days:[
+["Visit Gardens by the Bay","Explore Marina Bay","Enjoy evening light show"],
+["Explore Sentosa","Visit Chinatown","Try hawker food"],
+["Visit Botanic Gardens","Explore Little India","Airport transfer"]
+]},
+
+Bangkok:{
+travel:15000,stay:4500,food:2500,sight:3500,
+train:"No direct rail route from India.",
+bus:"International flight is practical.",
+flight:"Fly to Bangkok. Check entry requirements.",
+local:"Use BTS, MRT and river boats.",
+foodTip:"Pad Thai, mango sticky rice and Thai dishes.",
+packing:"Passport, entry documents and comfortable shoes.",
+days:[
+["Visit Grand Palace area","Explore Wat Pho","Explore riverfront"],
+["Visit Wat Arun","Explore Chinatown","Enjoy night market"],
+["Explore Chatuchak if open","Visit a city park","Airport transfer"]
+]},
+
+Kathmandu:{
+travel:12000,stay:3500,food:2000,sight:3000,
+train:"No direct train to Kathmandu.",
+bus:"Overland buses from some Indian cities.",
+flight:"Flight to Tribhuvan International Airport.",
+local:"Use registered taxis and local buses.",
+foodTip:"Dal bhat, momos and Newari dishes.",
+packing:"Accepted travel ID, warm clothes and walking shoes.",
+days:[
+["Explore Kathmandu Durbar Square","Visit Swayambhunath","Try Nepali food"],
+["Visit Pashupatinath","Explore Boudhanath","Shop in Thamel"],
+["Visit Patan Durbar Square","Explore handicrafts","Return journey"]
+]}
+
+};
+
+
+/* =====================================
+   BUDGET SLIDER
+===================================== */
+
+let budgetCap = 5000;
+
+const slider = document.getElementById("budgetSlider");
+
+function updateBudget(){
+
+  budgetCap = Number(slider.value);
+
+  document.getElementById("budgetDisplay").textContent =
+    "₹" + budgetCap.toLocaleString("en-IN");
+
+  let tier;
+
+  if(budgetCap < 10000){
+    tier = "🎒 Backpacker Budget";
+  }
+  else if(budgetCap < 30000){
+    tier = "🧳 Comfort Budget";
+  }
+  else{
+    tier = "✨ Premium / Luxury Budget";
+  }
+
+  document.getElementById("budgetTier").textContent = tier;
+}
+
+slider.addEventListener("input",updateBudget);
+updateBudget();
+
+
+/* =====================================
+   HELPER FUNCTIONS
+===================================== */
+
+const money = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(()=>{
+    toast.style.display = "none";
+  },3000);
+}
+
+function apkMessage(){
+  showToast("Android APK coming soon! Add your GitHub Releases link when ready.");
+}
+
+function editPlan(){
+  document.getElementById("tripForm").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function safeText(text){
+  return String(text).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+
+/* =====================================
+   GENERATE TRAVEL PLAN
+===================================== */
+
+document.getElementById("tripForm").addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const start = document.getElementById("start").value.trim();
+  const destination = document.getElementById("destination").value;
+  const days = Number(document.getElementById("duration").value);
+  const heads = Number(document.getElementById("travellers").value);
+  const budget = budgetCap;
+
+  if(!start){
+    showToast("Please enter your starting city.");
+    return;
+  }
+
+  const d = destinations[destination];
+
+  /* Calculate estimated costs per person */
+
+  let transport = d.travel;
+  let stay = d.stay * days;
+  let food = d.food * days;
+  let sight = d.sight * days;
+
+  let originalTotal = transport + stay + food + sight;
+
+  /* Scale costs to stay within selected budget */
+
+  let factor = Math.min(1,budget/originalTotal);
+
+  transport = Math.floor(transport*factor);
+  stay = Math.floor(stay*factor);
+  food = Math.floor(food*factor);
+  sight = Math.floor(sight*factor);
+
+  let total = transport + stay + food + sight;
+
+  if(total > budget){
+    sight = Math.max(0,sight-(total-budget));
+    total = transport + stay + food + sight;
+  }
+
+  let tier = budget < 10000
+    ? "Backpacker"
+    : budget < 30000
+    ? "Comfort"
+    : "Premium / Luxury";
+
+  /* Display trip details */
+
+  document.getElementById("resultTitle").textContent =
+    destination + " Trip Plan ✈";
+
+  document.getElementById("resultSubtitle").textContent =
+    "From " + start + " | " + days + " Days | " + tier;
+
+  document.getElementById("statDays").textContent = days+" Days";
+
+  document.getElementById("statPeople").textContent =
+    heads+" People";
+
+  document.getElementById("statBudget").textContent =
+    money(budget);
+
+  /* Transport routes */
+
+  document.getElementById("routes").innerHTML = `
+    <div class="route">
+      <strong>🚆 TRAIN</strong>
+      ${safeText(d.train)}
+    </div>
+    <div class="route">
+      <strong>🚌 BUS</strong>
+      ${safeText(d.bus)}
+    </div>
+    <div class="route">
+      <strong>✈️ FLIGHT</strong>
+      ${safeText(d.flight)}
+    </div>
+  `;
+
+  document.getElementById("localTips").innerHTML =
+    "<b>Local Transport:</b> " + safeText(d.local) +
+    (budget < 10000
+      ? " Prefer shared transport and walking to save money."
+      : budget < 30000
+      ? " Combine public transport with occasional taxis."
+      : " Consider comfortable pre-booked transfers.");
+
+  /* Day-wise itinerary */
+
+  let itinerary = "";
+
+  for(let i=0;i<days;i++){
+
+    const plan = d.days[i%3];
+
+    let morning = plan[0];
+    let afternoon = plan[1];
+    let evening = plan[2];
+
+    if(budget < 10000 && i%3===1){
+      evening = "Choose a free viewpoint, public garden or local market.";
+    }
+
+    if(budget >= 30000 && i%3===2){
+      evening = "Enjoy a premium dining experience or guided local activity.";
+    }
+
+    itinerary += `
+      <div class="day">
+
+        <div class="day-title">
+          DAY ${i+1}
+        </div>
+
+        <div class="activities">
+
+          <div class="activity">
+            <b>☀ MORNING</b>
+            ${safeText(morning)}
+          </div>
+
+          <div class="activity">
+            <b>◉ AFTERNOON</b>
+            ${safeText(afternoon)}
+          </div>
+
+          <div class="activity">
+            <b>☾ EVENING</b>
+            ${safeText(evening)}
+          </div>
+
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("itinerary").innerHTML = itinerary;
+
+  /* Cost breakdown */
+
+  document.getElementById("costTable").innerHTML = `
+    <tr>
+      <td>Return Transport</td>
+      <td>${money(transport)}</td>
+    </tr>
+
+    <tr>
+      <td>Accommodation</td>
+      <td>${money(stay)}</td>
+    </tr>
+
+    <tr>
+      <td>Food & Refreshments</td>
+      <td>${money(food)}</td>
+    </tr>
+
+    <tr>
+      <td>Sightseeing & Local Transit</td>
+      <td>${money(sight)}</td>
+    </tr>
+
+    <tr class="total">
+      <td>ESTIMATED TOTAL</td>
+      <td>${money(total)}</td>
+    </tr>
+  `;
+
+  document.getElementById("costMessage").innerHTML =
+    "Your estimated cost is <b>"+money(total)+
+    " per person</b>, within your selected budget of <b>"+
+    money(budget)+"</b>. Estimated group cost for "+heads+
+    " travellers: <b>"+money(total*heads)+
+    "</b>. These are indicative estimates, not confirmed fares.";
+
+  /* Food and packing */
+
+  document.getElementById("food").textContent = d.foodTip;
+  document.getElementById("packing").textContent = d.packing;
+
+  /* Show results */
+
+  document.getElementById("results").style.display = "block";
+
+  document.getElementById("results").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  showToast("Your travel plan is ready! ✈");
+
+});
+
+
+/* =====================================
+   COPY / SHARE TRAVEL PLAN
+===================================== */
+
+async function sharePlan(){
+
+  const start = document.getElementById("start").value;
+  const destination = document.getElementById("destination").value;
+  const days = document.getElementById("duration").value;
+  const heads = document.getElementById("travellers").value;
+  const d = destinations[destination];
+
+  const text = `
+✈️ TRAVEL PARTNER
+
+MY TRAVEL PLAN
+
+Destination: ${destination}
+Starting City: ${start}
+Duration: ${days} Days
+Travellers: ${heads}
+Budget: ${money(budgetCap)} per person
+
+TRANSPORT OPTIONS
+
+Train: ${d.train}
+Bus: ${d.bus}
+Flight: ${d.flight}
+
+LOCAL TRANSPORT
+${d.local}
+
+ITINERARY
+
+${Array.from({length:Number(days)},(_,i)=>{
+  const p=d.days[i%3];
+  return `DAY ${i+1}
+Morning: ${p[0]}
+Afternoon: ${p[1]}
+Evening: ${p[2]}`;
+}).join("\n\n")}
+
+LOCAL FOOD
+${d.foodTip}
+
+PACKING
+${d.packing}
+
+Estimated budget per person:
+${document.querySelector("#costTable tr.total td:last-child").textContent}
+
+Planned using TRAVEL PARTNER.
+`;
+
+  try{
+
+    if(navigator.share){
+      await navigator.share({
+        title:"My Travel Plan",
+        text:text
+      });
+    }
+    else if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      showToast("Travel plan copied successfully!");
+    }
+    else{
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      showToast(copied
+        ? "Travel plan copied successfully!"
+        : "Please try copying again.");
+    }
+
+  }
+  catch(error){
+    if(error.name !== "AbortError"){
+      showToast("Unable to share. Please try again.");
+    }
+  }
+}
+
+
+/* =====================================
+   FOOTER YEAR
+===================================== */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
